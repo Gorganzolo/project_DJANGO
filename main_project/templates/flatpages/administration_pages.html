@@ -1,0 +1,17 @@
+{% extends 'flatpages/default.html' %}
+{% block content %}
+    {% if user.is_authenticated %}
+        <h1 class="text-danger">Панель администратора</h1>
+        <p class="lead mt-3">Привет, {{ user.username }}, сдесь делать нечего, но рад что зашел).</p>
+        <div class="card mt-4 p-3 bg-light">
+            {{ flatpage.content }}
+        </div>
+    {% else %}
+        <div class="alert alert-warning mt-5" role="alert">
+            <h4 class="alert-heading">Доступ ограничен</h4>
+            <p>эта страница доступна только для зарегистрированных администраторов.</p>
+            <hr>
+            <a href="/admin/" class="btn btn-dark">Войти в систему</a>
+        </div>
+    {% endif %}
+{% endblock content %}
